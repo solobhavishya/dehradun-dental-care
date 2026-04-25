@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dehradun Dental Care — Dr. Ananya Sharma | Premium Cosmetic Dentistry</title>
+<meta name="description" content="Dehradun's premier dental studio led by Dr. Ananya Sharma, BDS MDS. Cosmetic & restorative dentistry with 15+ years of excellence. Book your appointment today.">
+
+<!-- FIX 3: System preference theme script — runs before any CSS to prevent flash -->
+<script>
+(function(){
+  var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', pref);
+})();
+</script>
+
+<!-- Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+/* ══════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════ */
+:root {
+  --bg: #f7f4ef;
+  --bg-alt: #ffffff;
+  --surface: #fdfcf9;
+  --border: rgba(26,25,24,0.09);
+  --border-s: rgba(26,25,24,0.15);
+  --text: #1a1918;
+  --muted: #6a6a64;
+  --subtle: #a0a09a;
+  --teal: #1f6b5c;
+  --teal-hover: #185449;
+  --teal-soft: rgba(31,107,92,0.08);
+  --teal-glow: rgba(31,107,92,0.20);
+  --gold: #c4975a;
+  --gold-lt: #d4aa73;
+  --dark: #1c1c1a;
+  --dark-2: #141412;
+  --dark-teal: #1a3830;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
+  --radius-xl: 32px; --radius-pill: 9999px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Satoshi', 'DM Sans', sans-serif;
+  --text-hero: clamp(3.5rem, 9vw, 9rem);
+  --text-display: clamp(2.2rem, 5vw, 5rem);
+  --text-h2: clamp(1.6rem, 3vw, 2.6rem);
+  --text-h3: clamp(1.1rem, 1.8vw, 1.4rem);
+  --text-body: clamp(1rem, 1.3vw, 1.05rem);
+  --text-sm: clamp(0.8125rem, 1vw, 0.875rem);
+  --text-xs: clamp(0.75rem, 0.85vw, 0.8125rem);
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --ease-in-out: cubic-bezier(0.4,0,0.2,1);
+  --dur: 500ms;
+}
+[data-theme="dark"] {
+  --bg: #111110; --bg-alt: #1a1918; --surface: #1c1c1a;
+  --border: rgba(255,255,255,0.08); --border-s: rgba(255,255,255,0.14);
+  --text: #e8e5e0; --muted: #888882; --subtle: #555550;
+  --teal: #4f9e8e; --gold: #d4aa73;
+}
+/* FIX 3: no-JS dark mode fallback */
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]) {
+    --bg: #111110; --bg-alt: #1a1918; --surface: #1c1c1a;
+    --border: rgba(255,255,255,0.08); --border-s: rgba(255,255,255,0.14);
+    --text: #e8e5e0; --muted: #888882; --subtle: #555550;
+    --teal: #4f9e8e; --gold: #d4aa73;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;transition:background .3s,color .3s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,select,textarea{font-family:inherit}
+
+/* ── SKIP LINK ── */
+.skip{position:absolute;top:-100%;left:1rem;background:var(--teal);color:#fff;padding:.5rem 1.25rem;border-radius:var(--radius-md);font-weight:600;z-index:10000;font-size:.875rem;transition:top .2s}
+.skip:focus{top:1rem}
+
+/* ── SCROLL PROGRESS ── */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:9999;transition:width .1s linear;pointer-events:none}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;width:100%;z-index:900;padding:1.5rem max(2rem,5vw);display:flex;align-items:center;justify-content:space-between;transition:background .35s var(--ease-in-out),box-shadow .35s,padding .35s}
+.nav.scrolled{background:rgba(247,244,239,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border);padding-block:1rem}
+[data-theme="dark"] .nav.scrolled{background:rgba(17,17,16,.92)}
+.nav__logo{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.nav__logo svg{width:36px;height:36px}
+.nav__logo-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+/* FIX 1: was .6rem → 0.75rem */
+.nav__logo-name small{display:block;font-family:var(--font-body);font-size:0.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.nav__links{display:flex;gap:2.5rem;align-items:center}
+.nav__links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);transition:color .2s;position:relative}
+.nav__links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--teal);transition:width .3s var(--ease-out)}
+.nav__links a:hover{color:var(--teal)}.nav__links a:hover::after{width:100%}
+.nav__right{display:flex;align-items:center;gap:1rem}
+.nav__book{background:var(--teal);color:#fff;padding:.6rem 1.5rem;border-radius:var(--radius-pill);font-size:13px;font-weight:600;letter-spacing:.06em;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav__book:hover{background:var(--teal-hover);transform:translateY(-1px);box-shadow:0 8px 24px var(--teal-glow)}
+.nav__theme{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);background:var(--teal-soft);color:var(--teal);transition:background .2s}
+.nav__theme:hover{background:var(--teal);color:#fff}
+.nav__ham{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--radius-md)}
+.nav__ham span{display:block;width:22px;height:1.5px;background:var(--text);transition:transform .3s,opacity .2s}
+.nav__ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav__ham.open span:nth-child(2){opacity:0}
+.nav__ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── MOBILE NAV ── */
+.nav__mob{position:fixed;inset:0;background:var(--bg);z-index:890;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform .4s var(--ease-out)}
+.nav__mob.open{transform:none}
+.nav__mob a{font-family:var(--font-display);font-size:clamp(2.5rem,7vw,4.5rem);font-weight:500;letter-spacing:-.03em;color:var(--text);transition:color .2s}
+.nav__mob a:hover{color:var(--teal)}
+.nav__mob .nav__book{font-family:var(--font-body);font-size:1rem;margin-top:1rem}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:90px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 40%,rgba(31,107,92,.05) 0%,transparent 55%);pointer-events:none}
+.hero__left{padding:5rem max(3rem,5vw) 5rem max(2.5rem,6vw);z-index:1}
+.hero__eyebrow{display:flex;align-items:center;gap:.75rem;font-size:var(--text-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:1.75rem;opacity:0}
+.hero__eyebrow-line{width:32px;height:1.5px;background:var(--teal);flex-shrink:0}
+.hero__h1{font-family:var(--font-display);font-size:var(--text-hero);font-weight:600;line-height:.98;letter-spacing:-.04em;margin-bottom:1.75rem}
+.hero__h1 .word-wrap{overflow:hidden;display:block}
+.hero__h1 .hw{display:inline-block;transform:translateY(110%)}
+.hero__h1 em{font-style:italic;color:var(--teal)}
+.hero__sub{font-size:var(--text-body);color:var(--muted);max-width:440px;line-height:1.75;margin-bottom:2.5rem;opacity:0;transform:translateY(20px)}
+.hero__actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:3.5rem;opacity:0;transform:translateY(16px)}
+.btn-solid{background:var(--teal);color:#fff;padding:.875rem 2rem;border-radius:var(--radius-pill);font-weight:600;font-size:var(--text-body);display:inline-flex;align-items:center;gap:.5rem;min-height:52px;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-solid:hover{background:var(--teal-hover);transform:translateY(-2px);box-shadow:0 12px 32px var(--teal-glow)}
+.btn-ghost{color:var(--text);padding:.875rem 2rem;border-radius:var(--radius-pill);border:1.5px solid var(--border-s);font-weight:500;font-size:var(--text-body);display:inline-flex;align-items:center;gap:.5rem;min-height:52px;transition:border-color .2s,color .2s,background .2s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.hero__stats{display:flex;gap:2.5rem;opacity:0;transform:translateY(16px)}
+.stat{text-align:left}
+.stat__num{font-family:var(--font-display);font-size:2.6rem;font-weight:600;letter-spacing:-.03em;color:var(--teal);line-height:1;display:block}
+/* FIX 1: text-xs is 0.75rem minimum so this is fine */
+.stat__label{font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero__right{position:relative;padding:4rem max(2rem,4vw) 4rem 1.5rem;display:flex;justify-content:center;align-items:center}
+.hero__img-card{position:relative;width:100%;max-width:460px}
+.hero__img-card img{width:100%;height:620px;object-fit:cover;border-radius:var(--radius-xl);display:block;opacity:0;transform:translateY(30px) scale(.97)}
+.hero__glass{position:absolute;bottom:2rem;left:-1.5rem;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:var(--radius-lg);padding:1rem 1.5rem;box-shadow:0 8px 32px rgba(26,25,24,.1);opacity:0;transform:translateX(-16px)}
+[data-theme="dark"] .hero__glass{background:rgba(28,28,26,.85)}
+.hero__glass-stars{margin-bottom:.25rem;display:flex;gap:2px}
+.hero__glass-text{font-weight:700;font-size:.95rem;display:block}
+/* FIX 1: was .75rem — already fine, keeping */
+.hero__glass-sub{font-size:.75rem;color:var(--muted)}
+.hero__deco{position:absolute;top:2rem;right:1rem;width:100px;height:100px;border-radius:50%;border:1px dashed rgba(196,151,90,.3);pointer-events:none}
+
+/* ── MARQUEE ── */
+.marquee{background:var(--teal);padding:.875rem 0;overflow:hidden}
+.marquee__track{display:flex;gap:3rem;animation:marquee-roll 35s linear infinite;width:max-content}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__item{font-family:var(--font-display);font-size:1.15rem;font-weight:500;color:rgba(255,255,255,.85);white-space:nowrap;display:flex;align-items:center;gap:1.5rem}
+.marquee__sep{color:var(--gold-lt);font-size:1rem}
+@keyframes marquee-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ── */
+.section{padding-block:6rem}
+.container{max-width:1280px;margin-inline:auto;padding-inline:max(1.5rem,5vw)}
+.sec-label{display:inline-flex;align-items:center;gap:.75rem;font-size:var(--text-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:1.25rem}
+.sec-label-line{width:28px;height:1.5px;background:var(--teal);flex-shrink:0}
+.sec-title{font-family:var(--font-display);font-size:var(--text-h2);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.sec-title em{font-style:italic;color:var(--teal)}
+.sec-body{font-size:var(--text-body);color:var(--muted);line-height:1.75}
+
+/* scroll reveal */
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+[data-reveal=left]{transform:translateX(-36px)}
+[data-reveal=right]{transform:translateX(36px)}
+[data-reveal=scale]{transform:scale(.93)}
+[data-reveal].is-v{opacity:1;transform:none}
+
+/* ── SERVICES ── */
+.services{background:var(--bg-alt)}
+.services__head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3.5rem}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem}
+.bento-feat{grid-column:span 7;grid-row:span 2;position:relative;border-radius:var(--radius-xl);overflow:hidden;min-height:440px;cursor:default}
+.bento-feat img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bento-feat__overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,56,48,.92) 0%,rgba(26,56,48,.45) 50%,rgba(26,56,48,.1) 100%)}
+.bento-feat__content{position:absolute;bottom:0;left:0;right:0;padding:2.5rem}
+.bento-feat__content .sec-label{color:rgba(255,255,255,.7)}
+.bento-feat__content .sec-label-line{background:rgba(255,255,255,.5)}
+.bento-feat__content h3{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:#fff;letter-spacing:-.03em;margin-bottom:.75rem}
+.bento-feat__content p{font-size:.9rem;color:rgba(255,255,255,.72);max-width:340px}
+.bento-feat__tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+/* FIX 1: was .68rem → 0.75rem */
+.tag{font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75);font-weight:500}
+.bento-sm{grid-column:span 5;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2rem;transition:transform .3s var(--ease-out),box-shadow .3s,border-color .2s;cursor:default}
+.bento-sm:hover{transform:translateY(-5px);box-shadow:0 20px 50px var(--teal-glow);border-color:rgba(31,107,92,.25)}
+.bento-sm .svc-icon{color:var(--teal);margin-bottom:1.25rem;display:flex}
+.bento-sm .svc-num{font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--border);line-height:1;margin-bottom:auto;position:absolute;top:1.5rem;right:1.75rem;letter-spacing:-.05em;pointer-events:none}
+.bento-sm{position:relative}
+.bento-sm h3{font-family:var(--font-display);font-size:1.35rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.5rem}
+.bento-sm p{font-size:var(--text-sm);color:var(--muted);line-height:1.65}
+
+/* ── DOCTOR ── */
+.doctor{background:var(--dark-teal);padding-block:6rem}
+.doctor__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:4rem;align-items:center}
+/* FIX 9: overflow visible on wrap */
+.doctor__img-wrap{position:relative;overflow:visible}
+.doctor__img-wrap img{width:100%;max-width:440px;height:580px;object-fit:cover;object-position:top;border-radius:var(--radius-xl);border:3px solid var(--gold);display:block}
+/* FIX 9: right:1rem instead of -1.5rem */
+.doctor__cred-float{position:absolute;bottom:2rem;right:1rem;background:var(--gold);border-radius:var(--radius-lg);padding:1rem 1.25rem;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.doctor__cred-float strong{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:#1a1918;display:block;line-height:1}
+/* FIX 1: was .65rem → 0.75rem */
+.doctor__cred-float span{font-size:0.75rem;letter-spacing:.15em;text-transform:uppercase;color:#1a1918;opacity:.75}
+.doctor__info .sec-label{color:var(--gold-lt)}
+.doctor__info .sec-label-line{background:var(--gold-lt)}
+.doctor__name{font-family:var(--font-display);font-size:var(--text-display);font-weight:600;letter-spacing:-.04em;line-height:1.05;color:#fff;margin-bottom:.5rem}
+.doctor__spec{font-family:var(--font-display);font-size:1.4rem;font-style:italic;color:var(--gold-lt);margin-bottom:2rem}
+.doctor__quote{font-family:var(--font-display);font-size:1.35rem;font-style:italic;color:rgba(255,255,255,.75);line-height:1.65;border-left:2px solid var(--gold);padding-left:1.5rem;margin-bottom:2.5rem}
+.doctor__badges{display:flex;flex-wrap:wrap;gap:.75rem}
+/* FIX 1: was .7rem → 0.75rem */
+.badge-pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-pill);padding:.45rem 1.1rem;font-size:0.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);font-weight:500}
+
+/* ── WHY ── */
+.why{background:var(--bg)}
+.why__head{text-align:center;max-width:560px;margin-inline:auto;margin-bottom:4rem}
+.why__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.why__tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2.5rem;transition:box-shadow .3s,transform .3s}
+.why__tile:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--teal-glow)}
+.why__tile-num{font-family:var(--font-display);font-size:4rem;font-weight:300;color:var(--teal-soft);line-height:1;letter-spacing:-.05em;margin-bottom:.5rem;transition:color .2s}
+.why__tile:hover .why__tile-num{color:rgba(31,107,92,.18)}
+.why__tile h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.6rem}
+.why__tile p{font-size:var(--text-sm);color:var(--muted);line-height:1.7}
+
+/* ── GALLERY (before/after) ── */
+.gallery{background:var(--dark);padding-block:6rem}
+.gallery__head{text-align:center;margin-bottom:3.5rem}
+.gallery__head .sec-title{color:#fff}
+.gallery__head .sec-body{color:rgba(255,255,255,.6);max-width:480px;margin-inline:auto;margin-top:1rem}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+/* FIX 8: z-index layering via CSS */
+.ba-pair{border-radius:var(--radius-xl);overflow:hidden;position:relative;aspect-ratio:3/4;cursor:col-resize;user-select:none;-webkit-user-select:none}
+.ba-before{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1}
+.ba-after{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:2;clip-path:inset(0 50% 0 0)}
+/* FIX 1: was .72rem → 0.75rem */
+.ba-label{position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);z-index:7;background:rgba(26,25,24,.8);color:#fff;backdrop-filter:blur(8px);border-radius:var(--radius-pill);padding:.35rem 1rem;font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;pointer-events:none}
+.ba-tags{position:absolute;top:1.25rem;left:1.25rem;z-index:7;display:flex;gap:.5rem}
+/* FIX 1: was .62rem → 0.75rem */
+.ba-tag-b,.ba-tag-a{font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:var(--radius-pill);font-weight:600}
+.ba-tag-b{background:rgba(0,0,0,.6);color:rgba(255,255,255,.7)}
+.ba-tag-a{background:var(--teal);color:#fff}
+.ba-divider{position:absolute;top:0;left:50%;transform:translateX(-50%);width:3px;height:100%;background:white;z-index:5;pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:white;border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);pointer-events:none}
+
+/* ── TESTIMONIALS — FIX 12: light background ── */
+.testi{background:var(--bg-alt);padding-block:6rem}
+.testi__head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
+.testi__head .sec-title{color:var(--text)}
+.testi__head .sec-label{color:var(--teal)}
+.testi__head .sec-label-line{background:var(--teal)}
+/* FIX 12: light Google badge */
+.g-badge{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border-s);border-radius:var(--radius-lg);padding:1rem 1.5rem;box-shadow:0 2px 12px rgba(26,25,24,.06)}
+.g-badge__rating{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--text);line-height:1}
+.g-badge__stars{color:#fbbc04;font-size:0.875rem;margin-top:.2rem;display:flex;gap:2px}
+/* FIX 1: was .65rem → 0.75rem */
+.g-badge__label{font-size:0.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+.testi__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+/* FIX 12: light card styles with colored top-border accent */
+.t-card{background:var(--surface);border-radius:var(--radius-xl);padding:2rem;transition:box-shadow .3s,transform .3s;border-top:3px solid var(--teal);border-left:1px solid rgba(31,107,92,.2);border-right:1px solid rgba(31,107,92,.2);border-bottom:1px solid rgba(31,107,92,.2);box-shadow:0 2px 16px rgba(31,107,92,.06)}
+.t-card.gold-card{border-top-color:var(--gold);border-left-color:rgba(196,151,90,.2);border-right-color:rgba(196,151,90,.2);border-bottom-color:rgba(196,151,90,.2);box-shadow:0 2px 16px rgba(196,151,90,.08)}
+.t-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(31,107,92,.14)}
+.t-card.gold-card:hover{box-shadow:0 20px 48px rgba(196,151,90,.14)}
+.t-stars{display:flex;gap:3px;margin-bottom:1.25rem}
+.t-quote{font-family:var(--font-display);font-size:1.2rem;font-style:italic;color:var(--text);line-height:1.65;margin-bottom:1.5rem}
+.t-author{display:flex;align-items:center;gap:.875rem}
+.t-avatar{width:44px;height:44px;border-radius:50%;background:var(--teal-soft);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--teal);flex-shrink:0}
+.t-name{font-weight:600;font-size:.925rem;color:var(--text);display:block}
+/* FIX 1: was .68rem → 0.75rem */
+.t-treatment{font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* FIX 12: treatment chip on light bg */
+.t-chip{display:inline-block;font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:var(--teal-soft);color:var(--teal);border-radius:var(--radius-pill);padding:3px 10px;margin-top:.35rem}
+.t-chip.gold{background:rgba(196,151,90,.1);color:var(--gold)}
+
+/* ── FAQ ── */
+.faq{background:var(--bg-alt)}
+.faq__head{text-align:center;max-width:560px;margin-inline:auto;margin-bottom:3.5rem}
+.faq__list{max-width:800px;margin-inline:auto;display:flex;flex-direction:column;gap:.75rem}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface)}
+.faq-item.open{border-color:rgba(31,107,92,.25)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.375rem 1.75rem;text-align:left;font-size:var(--text-body);font-weight:600;color:var(--text);gap:1rem;min-height:64px;transition:color .2s}
+.faq-q:hover{color:var(--teal)}
+.faq-item.open .faq-q{color:var(--teal)}
+.faq-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border-s);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease-out),background .2s,border-color .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--teal);border-color:var(--teal);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-out)}
+.faq-a-inner{padding:.25rem 1.75rem 1.5rem;font-size:var(--text-sm);color:var(--muted);line-height:1.75}
+
+/* ── PRICING (FIX 7) ── */
+.pricing{background:var(--bg);padding-block:6rem}
+.pricing__head{text-align:center;max-width:560px;margin-inline:auto;margin-bottom:4rem}
+.pricing__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:2.5rem;position:relative;transition:transform .3s,box-shadow .3s}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--teal-glow)}
+.price-card.featured{border:2px solid var(--teal);box-shadow:0 8px 40px var(--teal-glow)}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:0.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.35rem 1.1rem;border-radius:var(--radius-pill);white-space:nowrap}
+.price-card__category{font-size:0.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:.75rem}
+.price-card__from{font-family:var(--font-display);font-size:2.8rem;font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1;margin-bottom:.35rem}
+.price-card__from sup{font-size:1.4rem;vertical-align:super}
+.price-card__sub{font-size:var(--text-sm);color:var(--muted);margin-bottom:2rem}
+.price-list{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.price-row:last-child{border-bottom:none;padding-bottom:0}
+.price-row__name{font-size:var(--text-sm);color:var(--text);font-weight:500}
+.price-row__range{font-size:var(--text-sm);color:var(--muted);white-space:nowrap}
+.pricing__disclaimer{text-align:center;margin-top:2.5rem;font-size:var(--text-sm);color:var(--muted)}
+.pricing__disclaimer strong{color:var(--teal)}
+
+/* ── APPOINTMENT ── */
+.appt{background:var(--dark-teal);padding-block:6rem}
+.appt__head{text-align:center;margin-bottom:3.5rem}
+.appt__head .sec-label{color:var(--gold-lt);justify-content:center}
+.appt__head .sec-label-line{background:var(--gold-lt)}
+.appt__head .sec-title{color:#fff}
+.appt__head .sec-body{color:rgba(255,255,255,.65);margin-top:.75rem;max-width:480px;margin-inline:auto}
+.appt__form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-xl);padding:3rem;backdrop-filter:blur(8px);max-width:880px;margin-inline:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.f-full{grid-column:1/-1}
+.f-group{display:flex;flex-direction:column;gap:.4rem;position:relative}
+/* FIX 1: was .68rem → 0.75rem */
+.f-label{font-size:0.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.6)}
+.f-input,.f-select,.f-textarea{width:100%;padding:.9rem 1.25rem;border-radius:var(--radius-md);border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-family:var(--font-body);font-size:var(--text-body);outline:none;transition:border-color .2s,background .2s;min-height:52px}
+.f-input::placeholder,.f-textarea::placeholder{color:rgba(255,255,255,.35)}
+.f-select option{background:#1a3830;color:#fff}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.f-input.err,.f-select.err,.f-textarea.err,.f-trigger.err{border-color:#f87171!important;background:rgba(248,113,113,.06)!important}
+.f-error{font-size:0.75rem;color:#f87171;min-height:1rem}
+.f-textarea{resize:vertical;min-height:120px}
+.f-submit{background:#fff;color:var(--teal-hover);padding:1rem 2.5rem;border-radius:var(--radius-pill);font-weight:700;font-size:1rem;min-height:56px;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:transform .2s,box-shadow .2s;margin-top:.5rem}
+.f-submit:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.25)}
+
+/* FIX 10 & 11: Custom pickers */
+.f-trigger{width:100%;padding:.9rem 1.25rem;border-radius:var(--radius-md);border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-family:var(--font-body);font-size:var(--text-body);outline:none;min-height:52px;display:flex;align-items:center;gap:.6rem;transition:border-color .2s,background .2s;text-align:left;cursor:pointer}
+.f-trigger:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12)}
+.f-trigger.has-value{color:#fff}
+.f-trigger:not(.has-value){color:rgba(255,255,255,.4)}
+.f-trigger svg,.f-trigger i{flex-shrink:0;opacity:.6}
+.picker-popup{position:absolute;top:calc(100% + 6px);left:0;z-index:2000;background:#fff;border-radius:var(--radius-lg);box-shadow:0 12px 48px rgba(26,25,24,.25);padding:1.25rem;min-width:300px;display:none}
+.picker-popup.open{display:block}
+/* Calendar */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-nav-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,107,92,.08);color:var(--teal);border:none;cursor:pointer;transition:background .2s}
+.cal-nav-btn:hover{background:var(--teal);color:#fff}
+.cal-month{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:#1a1918;letter-spacing:-.01em}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:.5rem}
+.cal-wd{font-size:0.75rem;text-align:center;color:#6a6a64;font-weight:600;padding:.25rem 0;letter-spacing:.05em}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day{width:100%;aspect-ratio:1;border:none;background:none;border-radius:50%;font-size:var(--text-sm);color:#1a1918;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;font-family:var(--font-body)}
+.cal-day:hover:not(:disabled){background:rgba(31,107,92,.1);color:#1f6b5c}
+.cal-day.today{outline:2px solid #1f6b5c;outline-offset:1px}
+.cal-day.selected{background:#1f6b5c;color:#fff}
+.cal-day:disabled{opacity:.3;cursor:not-allowed}
+.cal-day.other-month{opacity:.3}
+/* Clock */
+.clock-ampm{display:flex;gap:.5rem;margin-bottom:1rem}
+.ampm-btn{flex:1;padding:.6rem;border-radius:var(--radius-md);border:1.5px solid rgba(31,107,92,.25);font-size:var(--text-sm);font-weight:600;color:#1a1918;cursor:pointer;background:#fff;transition:background .2s,color .2s}
+.ampm-btn.active{background:#1f6b5c;color:#fff;border-color:#1f6b5c}
+.clock-label{font-size:0.75rem;letter-spacing:.15em;text-transform:uppercase;color:#6a6a64;font-weight:600;margin-bottom:.5rem}
+.clock-hours{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
+.clock-mins{display:flex;gap:.5rem;margin-bottom:1rem}
+.hour-btn,.min-btn{padding:.55rem .25rem;border-radius:var(--radius-sm);border:1.5px solid rgba(31,107,92,.15);font-size:var(--text-sm);font-weight:600;color:#1a1918;cursor:pointer;background:#fff;transition:background .15s,color .15s;text-align:center}
+.hour-btn:hover:not(:disabled),.min-btn:hover:not(:disabled){background:rgba(31,107,92,.1);color:#1f6b5c}
+.hour-btn.selected,.min-btn.selected{background:#1f6b5c;color:#fff;border-color:#1f6b5c}
+.hour-btn:disabled{opacity:.3;cursor:not-allowed}
+.clock-confirm{width:100%;padding:.75rem;border-radius:var(--radius-md);background:#1f6b5c;color:#fff;font-size:var(--text-sm);font-weight:700;cursor:pointer;border:none;transition:opacity .2s,transform .2s}
+.clock-confirm:disabled{opacity:.35;cursor:not-allowed}
+.clock-confirm:not(:disabled):hover{transform:translateY(-1px)}
+
+/* ── CONTACT ── */
+.contact{background:var(--bg)}
+.contact__head{text-align:center;margin-bottom:3.5rem}
+.contact__grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.c-cards{display:flex;flex-direction:column;gap:1.25rem}
+.c-card{display:flex;gap:1.25rem;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:transform .2s,box-shadow .2s}
+.c-card:hover{transform:translateX(5px);box-shadow:0 8px 24px rgba(31,107,92,.08)}
+.c-card__icon{color:var(--teal);flex-shrink:0;margin-top:.125rem}
+.c-card__text strong{font-weight:600;display:block;margin-bottom:.25rem}
+.c-card__text span,.c-card__text a{font-size:var(--text-sm);color:var(--muted);display:block;line-height:1.65}
+.c-card__text a:hover{color:var(--teal)}
+/* FIX 4: map wrap updated */
+.map-wrap{border-radius:var(--radius-xl);overflow:hidden;height:420px;border:1px solid var(--border)}
+.map-wrap iframe{width:100%;height:100%;display:block;border:0}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark-2);padding-top:4rem;padding-bottom:2rem}
+.footer__top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2rem}
+.footer__brand-name{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:.4rem}
+.footer__tagline{font-size:var(--text-sm);color:rgba(255,255,255,.4);margin-bottom:1.5rem}
+.footer__social{display:flex;gap:.75rem}
+.footer__social a{width:40px;height:40px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);transition:border-color .2s,color .2s,background .2s}
+.footer__social a:hover{border-color:var(--teal);color:var(--teal);background:rgba(31,107,92,.1)}
+/* FIX 1: was .65rem → 0.75rem */
+.footer__col-title{font-size:0.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);font-weight:600;margin-bottom:1.25rem}
+.footer__col ul{display:flex;flex-direction:column;gap:.75rem}
+.footer__col ul li a{font-size:var(--text-sm);color:rgba(255,255,255,.55);transition:color .2s}
+.footer__col ul li a:hover{color:#fff}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer__copy{font-size:.8rem;color:rgba(255,255,255,.3)}
+.footer__made{font-size:.8rem;color:rgba(255,255,255,.3)}
+.footer__made span{color:var(--gold)}
+
+/* ── WHATSAPP ── */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:800;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.35);animation:wa-pulse 3s ease-in-out infinite;transition:transform .2s}
+.wa:hover{transform:scale(1.1);animation:none}
+@keyframes wa-pulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.35)}50%{box-shadow:0 8px 32px rgba(37,211,102,.35),0 0 0 12px rgba(37,211,102,.1)}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(120px);background:#fff;border-radius:var(--radius-lg);padding:1.1rem 1.75rem;box-shadow:0 20px 60px rgba(26,25,24,.18);display:flex;align-items:center;gap:.875rem;z-index:9990;max-width:400px;width:90%;transition:transform .4s var(--ease-out),opacity .4s;opacity:0;border-left:4px solid var(--teal);pointer-events:none}
+[data-theme="dark"] .toast{background:var(--surface);color:var(--text)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.toast__icon{color:var(--teal);flex-shrink:0}
+.toast__text strong{display:block;margin-bottom:.15rem;font-size:.95rem}
+.toast__text span{font-size:.825rem;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;padding-top:80px}
+  .hero__right{display:none}
+  .hero__left{padding:4rem max(1.5rem,4vw)}
+  .services__head{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-feat{grid-column:span 2;min-height:320px}
+  .bento-sm{grid-column:span 1}
+  .doctor__grid{grid-template-columns:1fr}
+  .doctor__img-wrap img{max-width:100%;height:420px}
+  .doctor__cred-float{right:1rem}
+  .ba-grid{grid-template-columns:1fr 1fr}
+  .ba-grid .ba-pair:last-child{display:none}
+  .testi__grid{grid-template-columns:1fr 1fr}
+  .testi__grid .t-card:last-child{display:none}
+  .contact__grid{grid-template-columns:1fr}
+  .map-wrap{height:300px}
+  .footer__top{grid-template-columns:1fr 1fr}
+  /* Pricing tablet: featured full-width */
+  .pricing__grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+  .price-card.featured{grid-column:1/-1}
+}
+@media(max-width:768px){
+  .nav__links,.nav__book,.nav__theme{display:none}
+  .nav__ham,.nav__theme{display:flex}
+  .nav__right .nav__theme{display:flex}
+  .nav__right .nav__book{display:none}
+  .section{padding-block:4.5rem}
+  .hero__stats{gap:1.75rem}
+  .stat__num{font-size:2rem}
+  .services__head{grid-template-columns:1fr}
+  .why__grid{grid-template-columns:1fr}
+  .testi__grid{grid-template-columns:1fr}
+  .testi__grid .t-card:last-child{display:block}
+  .testi__head{flex-direction:column}
+  .form-grid{grid-template-columns:1fr}
+  .f-full{grid-column:auto}
+  .footer__top{grid-template-columns:1fr}
+  .footer__bottom{flex-direction:column;text-align:center}
+  .ba-grid{grid-template-columns:1fr}
+  .ba-grid .ba-pair:last-child{display:block}
+  .pricing__grid{grid-template-columns:1fr}
+  .price-card.featured{grid-column:auto}
+  /* FIX 9: mobile doctor badge */
+  .doctor__cred-float{right:.75rem;padding:.75rem 1rem}
+  .doctor__cred-float strong{font-size:1.2rem}
+  .doctor__cred-float span{font-size:0.75rem}
+}
+@media(max-width:480px){
+  .hero__actions{flex-direction:column;align-items:flex-start}
+  .hero__stats{flex-wrap:wrap;gap:1.25rem}
+  .why__grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .bento-feat,.bento-sm{grid-column:span 1}
+  .picker-popup{min-width:calc(100vw - 3rem)}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+<div id="progress"></div>
+
+<!-- ══ NAV ══════════════════════════════════ -->
+<header>
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <a href="#" class="nav__logo" aria-label="Dehradun Dental Care Home">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#1f6b5c"/>
+      <path d="M18 6C13.5 6 9 10.5 9 15C9 19 11 22 13 25C15 28 16 32 18 32C20 32 21 28 23 25C25 22 27 19 27 15C27 10.5 22.5 6 18 6Z" fill="white" opacity=".9"/>
+      <path d="M14 15C14 13 15.5 11 18 11C20.5 11 22 13 22 15" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    </svg>
+    <div class="nav__logo-name">
+      Dehradun Dental Care
+      <small>Dr. Ananya Sharma, BDS MDS</small>
+    </div>
+  </a>
+  <ul class="nav__links" role="list">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctor">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <!-- FIX 7: Pricing nav link -->
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav__right">
+    <button class="nav__theme" id="themeBtn" aria-label="Toggle dark mode">
+      <i data-lucide="sun" width="18" height="18"></i>
+    </button>
+    <a href="#appointment" class="nav__book">Book Appointment</a>
+    <button class="nav__ham" id="ham" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="nav__mob" id="mob" aria-label="Mobile navigation">
+  <a href="#services" class="mob-l">Services</a>
+  <a href="#doctor" class="mob-l">About</a>
+  <a href="#gallery" class="mob-l">Gallery</a>
+  <a href="#testimonials" class="mob-l">Testimonials</a>
+  <!-- FIX 7: Pricing in mobile nav -->
+  <a href="#pricing" class="mob-l">Pricing</a>
+  <a href="#contact" class="mob-l">Contact</a>
+  <a href="#appointment" class="nav__book mob-l">Book Appointment</a>
+</nav>
+</header>
+
+<main id="main">
+
+<!-- ══ HERO ══════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="hero__left">
+    <div class="hero__eyebrow" id="h-eye">
+      <span class="hero__eyebrow-line"></span>
+      Dehradun's Premier Dental Studio
+    </div>
+    <h1 class="hero__h1" id="hero-h1">
+      <span class="word-wrap"><span class="hw">Your</span></span>
+      <span class="word-wrap"><span class="hw">Smile,</span></span>
+      <span class="word-wrap"><span class="hw" style="display:inline-block"><em>Reimagined.</em></span></span>
+    </h1>
+    <p class="hero__sub" id="h-sub">Experience dental care that goes beyond treatment — a place where precision meets warmth, and every visit leaves you smiling.</p>
+    <div class="hero__actions" id="h-act">
+      <a href="#appointment" class="btn-solid">
+        <i data-lucide="calendar" width="17" height="17"></i>
+        Book Appointment
+      </a>
+      <a href="#gallery" class="btn-ghost">
+        <i data-lucide="image" width="17" height="17"></i>
+        View Our Work
+      </a>
+    </div>
+    <div class="hero__stats" id="h-stats">
+      <div class="stat">
+        <!-- FIX 2: real values as default HTML -->
+        <span class="stat__num" id="s1" data-target="15" data-suffix="+">15+</span>
+        <span class="stat__label">Years Excellence</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" id="s2" data-target="2000" data-suffix="+">2,000+</span>
+        <span class="stat__label">Smiles Crafted</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" id="s3" data-target="5000" data-suffix="+">5,000+</span>
+        <span class="stat__label">Treatments Done</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero__right" aria-hidden="true">
+    <div class="hero__img-card">
+      <img id="h-img" src="https://picsum.photos/seed/dental-clinic/800/900" alt="Modern dental clinic interior" width="800" height="900" loading="eager">
+      <div class="hero__glass" id="h-badge">
+        <!-- FIX 5 style stars in glass badge -->
+        <div class="hero__glass-stars" aria-label="5 out of 5 stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <span class="hero__glass-text">4.9 · 500+ Google Reviews</span>
+        <span class="hero__glass-sub">Verified Patient Ratings</span>
+      </div>
+      <div class="hero__deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══════════════════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__item">2000+ Smiles Transformed <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">ISO Certified Clinic <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">15 Years of Excellence <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">5000+ Treatments Completed <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Painless Procedures <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Child-Friendly Care <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Digital X-Ray Technology <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">2000+ Smiles Transformed <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">ISO Certified Clinic <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">15 Years of Excellence <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">5000+ Treatments Completed <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Painless Procedures <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Child-Friendly Care <span class="marquee__sep">✦</span></div>
+    <div class="marquee__item">Digital X-Ray Technology <span class="marquee__sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══════════════════════════════ -->
+<section class="services section" id="services" aria-labelledby="svc-h2">
+  <div class="container">
+    <div class="services__head">
+      <div data-reveal="left">
+        <div class="sec-label"><span class="sec-label-line"></span>What We Offer</div>
+        <h2 class="sec-title" id="svc-h2">Complete <em>Dental</em> Solutions</h2>
+      </div>
+      <p class="sec-body" data-reveal="right">From gentle check-ups to complete smile transformations — every treatment delivered with clinical precision and genuine warmth in our modern Dehradun studio.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-feat" data-reveal="scale">
+        <img src="https://picsum.photos/seed/teeth-cosmetic/900/700" alt="Cosmetic dentistry before and after transformation" width="900" height="700" loading="lazy">
+        <div class="bento-feat__overlay"></div>
+        <div class="bento-feat__content">
+          <div class="sec-label"><span class="sec-label-line"></span>Featured</div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Veneers, whitening, bonding and complete digital smile design — the most comprehensive cosmetic dental suite in Dehradun.</p>
+          <div class="bento-feat__tags">
+            <span class="tag">Veneers</span>
+            <span class="tag">Whitening</span>
+            <span class="tag">Smile Design</span>
+            <span class="tag">Bonding</span>
+          </div>
+        </div>
+      </div>
+      <div class="bento-sm" data-reveal>
+        <span class="svc-num" aria-hidden="true">02</span>
+        <div class="svc-icon"><i data-lucide="shield-check" width="28" height="28"></i></div>
+        <h3>General Dentistry</h3>
+        <p>Comprehensive check-ups, professional cleanings and fillings to keep your whole family healthy.</p>
+      </div>
+      <div class="bento-sm" data-reveal style="transition-delay:.1s">
+        <span class="svc-num" aria-hidden="true">03</span>
+        <div class="svc-icon"><i data-lucide="zap" width="28" height="28"></i></div>
+        <h3>Root Canal Treatment</h3>
+        <p>Gentle, precision endodontic therapy — completely painless with modern anaesthesia and technique.</p>
+      </div>
+      <div class="bento-sm" data-reveal style="transition-delay:.05s">
+        <span class="svc-num" aria-hidden="true">04</span>
+        <div class="svc-icon"><i data-lucide="circle-dot" width="28" height="28"></i></div>
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-looking tooth replacements — the gold standard in modern restorative dentistry.</p>
+      </div>
+      <div class="bento-sm" data-reveal style="transition-delay:.15s">
+        <span class="svc-num" aria-hidden="true">05</span>
+        <div class="svc-icon"><i data-lucide="heart" width="28" height="28"></i></div>
+        <h3>Paediatric &amp; Orthodontics</h3>
+        <p>Child-friendly care and braces or clear aligner options — aligned smiles for every age.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DOCTOR ══════════════════════════════ -->
+<section class="doctor" id="doctor" aria-labelledby="doc-h2">
+  <div class="container">
+    <div class="doctor__grid">
+      <div class="doctor__img-wrap" data-reveal="left">
+        <img src="https://picsum.photos/seed/doctor-portrait/500/700" alt="Dr. Ananya Sharma, BDS MDS — Lead Dentist at Dehradun Dental Care" width="500" height="700" loading="lazy">
+        <div class="doctor__cred-float">
+          <strong>4.9 ★</strong>
+          <span>500+ Reviews</span>
+        </div>
+      </div>
+      <div class="doctor__info" data-reveal="right">
+        <div class="sec-label"><span class="sec-label-line"></span>Meet Your Specialist</div>
+        <h2 class="doctor__name" id="doc-h2">Dr. Ananya<br>Sharma</h2>
+        <p class="doctor__spec">BDS · MDS — Cosmetic &amp; Restorative Dentistry</p>
+        <blockquote class="doctor__quote">
+          "Every smile tells a story. My work is to ensure yours is one of confidence, beauty, and lifelong health — crafted with precision and delivered with compassion."
+        </blockquote>
+        <div class="doctor__badges">
+          <span class="badge-pill">BDS Graduate</span>
+          <span class="badge-pill">MDS Prosthodontics</span>
+          <span class="badge-pill">ISO Certified</span>
+          <span class="badge-pill">15+ Years Experience</span>
+          <span class="badge-pill">IDA Member</span>
+          <span class="badge-pill">Digital Smile Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ══════════════════════════════════ -->
+<section class="why section" id="why" aria-labelledby="why-h2">
+  <div class="container">
+    <div class="why__head" data-reveal>
+      <div class="sec-label" style="justify-content:center"><span class="sec-label-line"></span>Why Choose Us</div>
+      <h2 class="sec-title" id="why-h2" style="text-align:center;margin-bottom:.75rem">Care You Can <em>Trust</em></h2>
+      <p class="sec-body" style="text-align:center">Four pillars that make every visit to our clinic feel different — and every smile last a lifetime.</p>
+    </div>
+    <div class="why__grid">
+      <div class="why__tile" data-reveal>
+        <div class="why__tile-num">01</div>
+        <h3>Advanced Digital Equipment</h3>
+        <p>Digital X-rays, intraoral cameras and ISO-certified sterilisation for accurate, ultra-safe diagnosis and treatment at every appointment.</p>
+      </div>
+      <div class="why__tile" data-reveal style="transition-delay:.1s">
+        <div class="why__tile-num">02</div>
+        <h3>Experienced Specialist Team</h3>
+        <p>Led by Dr. Ananya Sharma, MDS Prosthodontics — 15 years of specialist expertise across cosmetic, restorative and general dentistry.</p>
+      </div>
+      <div class="why__tile" data-reveal style="transition-delay:.05s">
+        <div class="why__tile-num">03</div>
+        <h3>Calm, Welcoming Environment</h3>
+        <p>A thoughtfully designed clinic built to ease dental anxiety — warm, unhurried, and genuinely patient-focused from reception to recovery.</p>
+      </div>
+      <div class="why__tile" data-reveal style="transition-delay:.15s">
+        <div class="why__tile-num">04</div>
+        <h3>ISO Certified Practice</h3>
+        <p>Strict international sterilisation and safety protocols at every step — because your health is the foundation of everything we do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══════════════════════════════ -->
+<section class="gallery" id="gallery" aria-labelledby="gal-h2">
+  <div class="container">
+    <div class="gallery__head" data-reveal>
+      <div class="sec-label" style="color:var(--gold-lt);justify-content:center"><span class="sec-label-line" style="background:var(--gold-lt)"></span>Before &amp; After</div>
+      <h2 class="sec-title" id="gal-h2">Transformations We're <em style="color:var(--gold-lt)">Proud Of</em></h2>
+      <p class="sec-body">Drag the slider to reveal the transformation. Real patients, real results.</p>
+    </div>
+    <div class="ba-grid">
+      <!-- Pair 1: FIX 8 — before z-index:1, after z-index:2 via CSS classes -->
+      <div class="ba-pair" data-reveal role="img" aria-label="Before and after: Veneers transformation">
+        <img class="ba-before" src="https://picsum.photos/seed/before-teeth-1/600/800" alt="Before veneers" width="600" height="800" loading="lazy">
+        <img class="ba-after" src="https://picsum.photos/seed/after-teeth-1/600/800" alt="After veneers" width="600" height="800" loading="lazy">
+        <div class="ba-divider"></div>
+        <div class="ba-handle" aria-hidden="true">
+          <i data-lucide="move-horizontal" width="18" height="18"></i>
+        </div>
+        <div class="ba-tags" aria-hidden="true">
+          <span class="ba-tag-b">Before</span>
+          <span class="ba-tag-a">After</span>
+        </div>
+        <div class="ba-label">Veneers</div>
+      </div>
+      <!-- Pair 2 -->
+      <div class="ba-pair" data-reveal style="transition-delay:.1s" role="img" aria-label="Before and after: Whitening transformation">
+        <img class="ba-before" src="https://picsum.photos/seed/before-teeth-2/600/800" alt="Before teeth whitening" width="600" height="800" loading="lazy">
+        <img class="ba-after" src="https://picsum.photos/seed/after-teeth-2/600/800" alt="After teeth whitening" width="600" height="800" loading="lazy">
+        <div class="ba-divider"></div>
+        <div class="ba-handle" aria-hidden="true">
+          <i data-lucide="move-horizontal" width="18" height="18"></i>
+        </div>
+        <div class="ba-tags" aria-hidden="true">
+          <span class="ba-tag-b">Before</span>
+          <span class="ba-tag-a">After</span>
+        </div>
+        <div class="ba-label">Whitening</div>
+      </div>
+      <!-- Pair 3 -->
+      <div class="ba-pair" data-reveal style="transition-delay:.2s" role="img" aria-label="Before and after: Implants transformation">
+        <img class="ba-before" src="https://picsum.photos/seed/before-teeth-3/600/800" alt="Before dental implants" width="600" height="800" loading="lazy">
+        <img class="ba-after" src="https://picsum.photos/seed/after-teeth-3/600/800" alt="After dental implants" width="600" height="800" loading="lazy">
+        <div class="ba-divider"></div>
+        <div class="ba-handle" aria-hidden="true">
+          <i data-lucide="move-horizontal" width="18" height="18"></i>
+        </div>
+        <div class="ba-tags" aria-hidden="true">
+          <span class="ba-tag-b">Before</span>
+          <span class="ba-tag-a">After</span>
+        </div>
+        <div class="ba-label">Implants</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS — FIX 12 light bg ════════ -->
+<section class="testi" id="testimonials" aria-labelledby="testi-h2">
+  <div class="container">
+    <div class="testi__head">
+      <div>
+        <div class="sec-label"><span class="sec-label-line"></span>Patient Stories</div>
+        <h2 class="sec-title" id="testi-h2">Smiles We've <em>Transformed</em></h2>
+      </div>
+      <!-- FIX 12: light Google badge -->
+      <div class="g-badge" aria-label="Google Reviews: 4.9 stars based on 500 plus reviews">
+        <div>
+          <div class="g-badge__rating">4.9</div>
+          <!-- FIX 5: SVG stars in badge -->
+          <div class="g-badge__stars" aria-label="5 out of 5 stars">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbc04"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbc04"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbc04"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbc04"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbc04"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="g-badge__label">Based on 500+ Reviews</div>
+        </div>
+        <div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <div style="font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem">Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi__grid">
+      <!-- Card 1: teal border -->
+      <div class="t-card" data-reveal>
+        <!-- FIX 5: SVG gold stars -->
+        <div class="t-stars" aria-label="5 out of 5 stars">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"I was terrified of the dentist my entire life. Dr. Sharma completely changed that. The root canal was painless and she explained everything so clearly. This clinic is extraordinary."</p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true">RS</div>
+          <div>
+            <span class="t-name">Rakesh Sharma</span>
+            <span class="t-chip">Root Canal Treatment</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2: gold border -->
+      <div class="t-card gold-card" data-reveal style="transition-delay:.12s">
+        <div class="t-stars" aria-label="5 out of 5 stars">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"Brought my 8-year-old daughter here. The staff were so patient and gentle — she actually asked when she could come back! The clinic is pristine and the results are incredible."</p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true" style="border-color:var(--gold);color:var(--gold);background:rgba(196,151,90,.1)">PM</div>
+          <div>
+            <span class="t-name">Priya Mehta</span>
+            <span class="t-chip gold">Paediatric Dentistry</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3: teal border -->
+      <div class="t-card" data-reveal style="transition-delay:.24s">
+        <div class="t-stars" aria-label="5 out of 5 stars">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#c4975a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"My smile makeover with veneers exceeded every expectation. Dr. Sharma has an artist's eye and a surgeon's precision. Several shades brighter and completely natural-looking. Absolutely outstanding."</p>
+        <div class="t-author">
+          <div class="t-avatar" aria-hidden="true" style="border-color:#1f6b5c;color:#1f6b5c;background:rgba(31,107,92,.1)">AK</div>
+          <div>
+            <span class="t-name">Amit Kumar</span>
+            <span class="t-chip">Cosmetic Veneers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════ -->
+<section class="faq section" id="faq" aria-labelledby="faq-h2">
+  <div class="container">
+    <div class="faq__head" data-reveal>
+      <div class="sec-label" style="justify-content:center"><span class="sec-label-line"></span>FAQ</div>
+      <h2 class="sec-title" id="faq-h2" style="text-align:center">Your Questions, <em>Answered</em></h2>
+    </div>
+    <div class="faq__list" role="list">
+      <!-- FIX 6: all faq-q have aria-expanded="false" in HTML -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Is root canal treatment painful?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">Modern root canal treatment is no more uncomfortable than a routine filling. We use advanced local anaesthesia techniques and gentle instrumentation — most patients are genuinely surprised at how painless the procedure is. Post-treatment discomfort, if any, is mild and managed with over-the-counter medication.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          How long do dental implants last?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">With proper care, dental implants can last a lifetime. The titanium implant itself is essentially permanent — the crown on top may need replacement after 10–15 years with regular wear. Good oral hygiene and regular check-ups are the keys to implant longevity.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          What is the cost of teeth whitening?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">In-office professional whitening at our clinic starts from ₹8,000 and can achieve results 6–8 shades brighter in a single session. Take-home whitening kits are also available. The exact pricing depends on your current shade and desired outcome, which we assess during a complimentary consultation.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Do you treat children?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">Absolutely — we love treating young patients! Our clinic is child-friendly with a warm, calming environment designed specifically to ease dental anxiety in children. We recommend a first dental visit by age 2, and we provide preventive treatments like sealants and fluoride applications to build lifelong healthy smiles.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          How often should I visit the dentist?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">We recommend a routine check-up and professional cleaning every 6 months. For patients with gum disease, orthodontic treatment or other ongoing concerns, more frequent visits may be advised. Regular visits are the single most effective way to prevent costly dental problems.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Are your facilities hygienic and sterilised?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">We maintain the highest standards of infection control, exceeding ISO guidelines. All instruments are sterilised in an autoclave, single-use items are never reused, and treatment rooms are deep-cleaned between every patient. Our ISO certification is renewed annually and available for review on request.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Do you offer EMI or payment plans?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">Yes — we offer flexible EMI options for major treatments including implants, full smile makeovers, and orthodontics. We accept all major credit and debit cards, UPI, and can facilitate 0% interest EMI on select treatments. Please speak to our front desk team to discuss a plan that suits your budget.</div></div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          How do I book an appointment?
+          <span class="faq-icon" aria-hidden="true"><i data-lucide="plus" width="14" height="14"></i></span>
+        </button>
+        <div class="faq-a" role="region"><div class="faq-a-inner">You can book using the appointment form on this page, call us directly at 0135 297 4755, or send us a WhatsApp message. We aim to confirm all appointment requests within 2 hours. For emergencies, please call directly for same-day availability.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING (FIX 7) ═══════════════════════ -->
+<section class="pricing section" id="pricing" aria-labelledby="pricing-h2">
+  <div class="container">
+    <div class="pricing__head" data-reveal>
+      <div class="sec-label" style="justify-content:center"><span class="sec-label-line"></span>Treatment Fees</div>
+      <h2 class="sec-title" id="pricing-h2" style="text-align:center;margin-bottom:.75rem">Transparent <em>Pricing</em></h2>
+      <p class="sec-body" style="text-align:center">Honest, upfront pricing for all our treatments. Indicative ranges — exact fees discussed during your consultation.</p>
+    </div>
+    <div class="pricing__grid">
+      <!-- Card 1: Preventive -->
+      <div class="price-card" data-reveal>
+        <div class="price-card__category">Preventive Care</div>
+        <div class="price-card__from"><sup>₹</sup>300</div>
+        <div class="price-card__sub">Starting from — per service</div>
+        <div class="price-list">
+          <div class="price-row"><span class="price-row__name">Consultation</span><span class="price-row__range">₹300–500</span></div>
+          <div class="price-row"><span class="price-row__name">Professional Cleaning</span><span class="price-row__range">₹800–1,500</span></div>
+          <div class="price-row"><span class="price-row__name">Digital X-Ray</span><span class="price-row__range">₹200–400</span></div>
+          <div class="price-row"><span class="price-row__name">Tooth Filling</span><span class="price-row__range">₹800–1,500</span></div>
+        </div>
+        <a href="#appointment" class="btn-ghost" style="width:100%;justify-content:center">Book Consultation</a>
+      </div>
+      <!-- Card 2: Restorative (featured) -->
+      <div class="price-card featured" data-reveal style="transition-delay:.1s">
+        <div class="price-badge">Most Enquired</div>
+        <div class="price-card__category">Restorative</div>
+        <div class="price-card__from"><sup>₹</sup>3,500</div>
+        <div class="price-card__sub">Starting from — per treatment</div>
+        <div class="price-list">
+          <div class="price-row"><span class="price-row__name">Root Canal Treatment</span><span class="price-row__range">₹3,500–7,000</span></div>
+          <div class="price-row"><span class="price-row__name">Crown / Cap</span><span class="price-row__range">₹4,000–12,000</span></div>
+          <div class="price-row"><span class="price-row__name">Tooth Extraction</span><span class="price-row__range">₹500–2,000</span></div>
+          <div class="price-row"><span class="price-row__name">Dentures</span><span class="price-row__range">₹8,000–25,000</span></div>
+        </div>
+        <a href="#appointment" class="btn-solid" style="width:100%;justify-content:center">Book Consultation</a>
+      </div>
+      <!-- Card 3: Cosmetic -->
+      <div class="price-card" data-reveal style="transition-delay:.2s">
+        <div class="price-card__category">Cosmetic &amp; Premium</div>
+        <div class="price-card__from"><sup>₹</sup>6,000</div>
+        <div class="price-card__sub">Starting from — per treatment</div>
+        <div class="price-list">
+          <div class="price-row"><span class="price-row__name">Teeth Whitening</span><span class="price-row__range">₹6,000–12,000</span></div>
+          <div class="price-row"><span class="price-row__name">Porcelain Veneers</span><span class="price-row__range">₹8,000–18,000</span></div>
+          <div class="price-row"><span class="price-row__name">Dental Implant</span><span class="price-row__range">₹25,000–45,000</span></div>
+          <div class="price-row"><span class="price-row__name">Smile Makeover</span><span class="price-row__range">On consultation</span></div>
+        </div>
+        <a href="#appointment" class="btn-ghost" style="width:100%;justify-content:center">Book Consultation</a>
+      </div>
+    </div>
+    <p class="pricing__disclaimer" data-reveal>
+      <strong>Prices shown are indicative ranges.</strong> Exact fees are confirmed after your consultation and are based on individual treatment needs. · <strong>EMI available</strong> on major treatments — 0% interest on select plans. · All prices include GST.
+    </p>
+  </div>
+</section>
+
+<!-- ══ APPOINTMENT ══════════════════════════ -->
+<section class="appt" id="appointment" aria-labelledby="appt-h2">
+  <div class="container">
+    <div class="appt__head" data-reveal>
+      <div class="sec-label"><span class="sec-label-line"></span>Book Your Visit</div>
+      <h2 class="sec-title" id="appt-h2">Book Your <em style="color:var(--gold-lt)">Appointment</em></h2>
+      <p class="sec-body">Fill in the form and we'll confirm your appointment within 2 hours. New patients always welcome.</p>
+    </div>
+    <div class="appt__form" data-reveal>
+      <form id="apptForm" novalidate>
+        <div class="form-grid">
+          <div class="f-group">
+            <label class="f-label" for="f-fname">First Name <span aria-hidden="true">*</span></label>
+            <input class="f-input" type="text" id="f-fname" name="fname" placeholder="Rahul" autocomplete="given-name" required minlength="2">
+            <span class="f-error" id="e-fname" role="alert"></span>
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-lname">Last Name <span aria-hidden="true">*</span></label>
+            <input class="f-input" type="text" id="f-lname" name="lname" placeholder="Verma" autocomplete="family-name" required>
+            <span class="f-error" id="e-lname" role="alert"></span>
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-phone">Phone Number <span aria-hidden="true">*</span></label>
+            <input class="f-input" type="tel" id="f-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required>
+            <span class="f-error" id="e-phone" role="alert"></span>
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-email">Email Address <span aria-hidden="true">*</span></label>
+            <input class="f-input" type="email" id="f-email" name="email" placeholder="rahul@example.com" autocomplete="email" required>
+            <span class="f-error" id="e-email" role="alert"></span>
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="f-svc">Service Required <span aria-hidden="true">*</span></label>
+            <select class="f-select" id="f-svc" name="svc" required>
+              <option value="" disabled selected>Select a treatment…</option>
+              <option value="cosmetic">Cosmetic Dentistry</option>
+              <option value="general">General Dentistry</option>
+              <option value="rct">Root Canal Treatment</option>
+              <option value="implants">Dental Implants</option>
+              <option value="paeds">Paediatric &amp; Orthodontics</option>
+            </select>
+            <span class="f-error" id="e-svc" role="alert"></span>
+          </div>
+
+          <!-- FIX 10: Custom calendar date picker -->
+          <div class="f-group" id="date-group">
+            <label class="f-label">Preferred Date <span aria-hidden="true">*</span></label>
+            <input type="hidden" id="f-date" name="date">
+            <button type="button" class="f-trigger" id="calTrigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Select appointment date">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="date-display">Select Date</span>
+            </button>
+            <div class="picker-popup" id="cal-popup" role="dialog" aria-label="Date picker calendar">
+              <div class="cal-nav">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span class="cal-month" id="cal-month-label"></span>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <div class="cal-wd">Su</div><div class="cal-wd">Mo</div><div class="cal-wd">Tu</div>
+                <div class="cal-wd">We</div><div class="cal-wd">Th</div><div class="cal-wd">Fr</div><div class="cal-wd">Sa</div>
+              </div>
+              <div class="cal-days" id="cal-days" role="grid" aria-label="Calendar days"></div>
+            </div>
+            <span class="f-error" id="e-date" role="alert"></span>
+          </div>
+
+          <!-- FIX 11: Custom clock time picker -->
+          <div class="f-group" id="time-group">
+            <label class="f-label">Preferred Time <span aria-hidden="true">*</span></label>
+            <input type="hidden" id="f-time" name="time">
+            <button type="button" class="f-trigger" id="clockTrigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Select appointment time">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="time-display">Select Time</span>
+            </button>
+            <div class="picker-popup" id="clock-popup" role="dialog" aria-label="Time picker">
+              <div class="clock-ampm">
+                <button type="button" class="ampm-btn active" id="btn-am">AM</button>
+                <button type="button" class="ampm-btn" id="btn-pm">PM</button>
+              </div>
+              <div class="clock-label">Select Hour</div>
+              <div class="clock-hours" id="clock-hours" role="group" aria-label="Hour selection"></div>
+              <div class="clock-label">Select Minutes</div>
+              <div class="clock-mins" id="clock-mins" role="group" aria-label="Minute selection">
+                <button type="button" class="min-btn" data-min="00" style="flex:1">:00</button>
+                <button type="button" class="min-btn" data-min="30" style="flex:1">:30</button>
+              </div>
+              <button type="button" class="clock-confirm" id="clock-confirm" disabled>Confirm Time</button>
+            </div>
+            <span class="f-error" id="e-time" role="alert"></span>
+          </div>
+
+          <div class="f-group f-full">
+            <label class="f-label" for="f-msg">Message / Notes (Optional)</label>
+            <textarea class="f-textarea" id="f-msg" name="msg" placeholder="Any specific concerns, dental history, or questions you'd like to share before your visit…" rows="4"></textarea>
+          </div>
+          <div class="f-full">
+            <button type="submit" class="f-submit" id="submitBtn">
+              <i data-lucide="calendar-check" width="20" height="20"></i>
+              Confirm Appointment →
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══════════════════════════════ -->
+<section class="contact section" id="contact" aria-labelledby="contact-h2">
+  <div class="container">
+    <div class="contact__head" data-reveal>
+      <div class="sec-label" style="justify-content:center"><span class="sec-label-line"></span>Find Us</div>
+      <h2 class="sec-title" id="contact-h2" style="text-align:center">Visit Our <em>Clinic</em></h2>
+    </div>
+    <div class="contact__grid">
+      <div>
+        <div class="c-cards">
+          <div class="c-card" data-reveal>
+            <div class="c-card__icon"><i data-lucide="map-pin" width="22" height="22"></i></div>
+            <div class="c-card__text">
+              <strong>Clinic Address</strong>
+              <span>9, Panchawati, Chakrata Rd,</span>
+              <span>Dehradun, Uttarakhand 248001</span>
+            </div>
+          </div>
+          <div class="c-card" data-reveal style="transition-delay:.1s">
+            <div class="c-card__icon"><i data-lucide="phone" width="22" height="22"></i></div>
+            <div class="c-card__text">
+              <strong>Phone Number</strong>
+              <a href="tel:01352974755">0135 297 4755</a>
+            </div>
+          </div>
+          <div class="c-card" data-reveal style="transition-delay:.2s">
+            <div class="c-card__icon"><i data-lucide="clock" width="22" height="22"></i></div>
+            <div class="c-card__text">
+              <strong>Opening Hours</strong>
+              <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
+              <span>Sunday: 10:00 AM – 2:00 PM</span>
+            </div>
+          </div>
+          <div class="c-card" data-reveal style="transition-delay:.3s">
+            <div class="c-card__icon"><i data-lucide="mail" width="22" height="22"></i></div>
+            <div class="c-card__text">
+              <strong>Emergency Contact</strong>
+              <a href="https://wa.me/911352974755">WhatsApp: +91 135 297 4755</a>
+              <span>Available for urgent cases</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FIX 4: Real Google Maps embed from user-provided iframe -->
+      <div class="map-wrap" data-reveal="right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1132.5991148783762!2d78.01454484747998!3d30.33323225291074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3908d60652954249%3A0xc60cb7fff88035d!2sDEHRADUN%20DENTAL%20CENTRE!5e0!3m2!1sen!2sin!4v1776582820078!5m2!1sen!2sin"
+          width="100%" height="420" style="border:0;border-radius:20px;display:block"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Dehradun Dental Care — 9 Panchawati, Chakrata Road, Dehradun location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Dehradun Dental Care</div>
+        <p class="footer__tagline">Dr. Ananya Sharma, BDS MDS — Premier Cosmetic &amp; Restorative Dentistry</p>
+        <div class="footer__social" aria-label="Social media">
+          <a href="#" aria-label="Follow us on Instagram"><i data-lucide="instagram" width="17" height="17"></i></a>
+          <a href="#" aria-label="Follow us on Facebook"><i data-lucide="facebook" width="17" height="17"></i></a>
+          <a href="https://wa.me/911352974755" aria-label="Chat on WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Treatments</div>
+        <ul role="list">
+          <li><a href="#services">Cosmetic Dentistry</a></li>
+          <li><a href="#services">General Dentistry</a></li>
+          <li><a href="#services">Root Canal Treatment</a></li>
+          <li><a href="#services">Dental Implants</a></li>
+          <li><a href="#services">Paediatric &amp; Orthodontics</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Quick Links</div>
+        <ul role="list">
+          <li><a href="#">Home</a></li>
+          <li><a href="#doctor">About Dr. Sharma</a></li>
+          <li><a href="#gallery">Before &amp; After</a></li>
+          <li><a href="#testimonials">Patient Reviews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#appointment">Book Appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Dehradun Dental Care. All rights reserved.</p>
+      <p class="footer__made">Designed with <span>♡</span> for Dehradun</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/911352974755" class="wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <div class="toast__icon"><i data-lucide="check-circle-2" width="24" height="24"></i></div>
+  <div class="toast__text">
+    <strong>Appointment Request Sent!</strong>
+    <span>We'll call you within 2 hours to confirm.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── Lucide icons init ── */
+if(window.lucide) lucide.createIcons();
+
+/* ── GSAP ── */
+if(window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+/* ── Scroll progress ── */
+const prog = document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  prog.style.width = pct+'%';
+},{passive:true});
+
+/* ── Nav ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+},{passive:true});
+
+/* ── FIX 3: Theme toggle initialised from current data-theme attribute ── */
+let isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+const themeBtn = document.getElementById('themeBtn');
+function updateThemeIcon(){
+  themeBtn.innerHTML = isDark
+    ? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+updateThemeIcon();
+themeBtn.addEventListener('click',()=>{
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  updateThemeIcon();
+});
+
+/* ── Mobile nav ── */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mob');
+ham.addEventListener('click',()=>{
+  const open = mob.classList.toggle('open');
+  ham.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+document.querySelectorAll('.mob-l').forEach(l => l.addEventListener('click',()=>{
+  mob.classList.remove('open');
+  ham.classList.remove('open');
+  ham.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}));
+
+/* ── Hero GSAP entrance ── */
+function heroIn(){
+  const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.to('.hw',{y:0,duration:.95,stagger:.09,delay:.15})
+    .to('#h-eye',{opacity:1,duration:.6},'-=.55')
+    .to('#h-sub',{opacity:1,y:0,duration:.65},'-=.4')
+    .to('#h-act',{opacity:1,y:0,duration:.6},'-=.35')
+    .to('#h-stats',{opacity:1,y:0,duration:.6},'-=.35')
+    .to('#h-img',{opacity:1,y:0,scale:1,duration:.9,ease:'power2.out'},'-=.5')
+    .to('#h-badge',{opacity:1,x:0,duration:.55,ease:'back.out(1.4)'},'-=.4');
+  gsap.set('#h-badge',{x:-20});
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',heroIn);
+}else{ setTimeout(heroIn,50); }
+
+/* ── FIX 2: Count-up — reset to 0 then animate; threshold 0.3 ── */
+function countUp(el){
+  const target = +el.dataset.target;
+  const suffix = el.dataset.suffix||'';
+  const dur = 1800;
+  // reset to 0 at start of animation
+  el.textContent = '0' + suffix;
+  const start = performance.now();
+  const update = now =>{
+    const p = Math.min((now-start)/dur,1);
+    const eased = 1-Math.pow(1-p,3);
+    const val = Math.floor(eased*target);
+    el.textContent = (target >= 1000 ? val.toLocaleString('en-IN') : val) + suffix;
+    if(p<1) requestAnimationFrame(update);
+    else el.textContent = (target >= 1000 ? target.toLocaleString('en-IN') : target) + suffix;
+  };
+  requestAnimationFrame(update);
+}
+/* FIX 2: threshold changed from 0.5 to 0.3 */
+const cntObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); cntObs.unobserve(e.target); }});
+},{threshold:.3});
+document.querySelectorAll('.stat__num[data-target]').forEach(el=>cntObs.observe(el));
+
+/* ── Scroll reveal ── */
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('is-v'); revObs.unobserve(e.target); }
+  });
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>revObs.observe(el));
+
+/* ── FIX 8: Before/After sliders ── */
+document.querySelectorAll('.ba-pair').forEach(pair=>{
+  const after = pair.querySelector('.ba-after');
+  const divider = pair.querySelector('.ba-divider');
+  const handle = pair.querySelector('.ba-handle');
+  let dragging = false;
+
+  function setPos(x){
+    const rect = pair.getBoundingClientRect();
+    // drag right = increase pct = reveal more of after image
+    let pct = Math.max(0,Math.min(100,(x-rect.left)/rect.width*100));
+    after.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+    divider.style.left = pct+'%';
+    handle.style.left = pct+'%';
+    handle.style.transform = 'translate(-50%,-50%)';
+  }
+
+  pair.addEventListener('mousedown',e=>{ dragging=true; setPos(e.clientX); e.preventDefault(); });
+  window.addEventListener('mousemove',e=>{ if(dragging) setPos(e.clientX); },{passive:true});
+  window.addEventListener('mouseup',()=>{ dragging=false; });
+  pair.addEventListener('touchstart',e=>{ dragging=true; setPos(e.touches[0].clientX); },{passive:true});
+  window.addEventListener('touchmove',e=>{ if(dragging) setPos(e.touches[0].clientX); },{passive:true});
+  window.addEventListener('touchend',()=>{ dragging=false; });
+
+  // initialise at 50%
+  setTimeout(()=>{
+    const rect = pair.getBoundingClientRect();
+    setPos(rect.left + rect.width/2);
+  },100);
+});
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight='0';
+      i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight+'px';
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+/* ════════════════════════════════
+   FIX 10: CUSTOM CALENDAR PICKER
+════════════════════════════════ */
+(function(){
+  const calTrigger = document.getElementById('calTrigger');
+  const popup = document.getElementById('cal-popup');
+  const calWrapper = document.getElementById('date-group'); // wrapper for outside-click check
+  const hiddenInput = document.getElementById('f-date');
+  const displaySpan = document.getElementById('date-display');
+  const monthLabel = document.getElementById('cal-month-label');
+  const daysGrid = document.getElementById('cal-days');
+  const prevBtn = document.getElementById('cal-prev');
+  const nextBtn = document.getElementById('cal-next');
+
+  // Start in April 2026; fall back to real current month if past April 2026
+  let viewYear = 2026, viewMonth = 3; // April = index 3
+  const realToday = new Date(); realToday.setHours(0,0,0,0);
+  if(realToday >= new Date(2026,3,1)){
+    viewYear = realToday.getFullYear();
+    viewMonth = realToday.getMonth();
+  }
+  let selectedDate = null;
+
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function openCal(){
+    popup.classList.add('open');
+    calTrigger.setAttribute('aria-expanded','true');
+    renderCal();
+  }
+  function closeCal(){
+    popup.classList.remove('open');
+    calTrigger.setAttribute('aria-expanded','false');
+  }
+
+  function renderCal(){
+    monthLabel.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+    daysGrid.innerHTML = '';
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+    const daysInPrev = new Date(viewYear, viewMonth, 0).getDate();
+    // Fill leading cells with previous-month days (disabled)
+    for(let i=0; i<firstDay; i++){
+      const d = daysInPrev - firstDay + 1 + i;
+      const btn = document.createElement('button');
+      btn.type='button'; btn.className='cal-day other-month'; btn.textContent=d; btn.disabled=true;
+      daysGrid.appendChild(btn);
+    }
+    const minDate = new Date(); minDate.setHours(0,0,0,0);
+    for(let d=1; d<=daysInMonth; d++){
+      const dt = new Date(viewYear, viewMonth, d);
+      const btn = document.createElement('button');
+      btn.type='button'; btn.className='cal-day'; btn.textContent=d;
+      btn.setAttribute('aria-label', d+' '+MONTHS[viewMonth]+' '+viewYear);
+      if(dt < minDate) btn.disabled=true;
+      if(dt.getTime()===minDate.getTime()) btn.classList.add('today');
+      if(selectedDate && dt.getTime()===selectedDate.getTime()) btn.classList.add('selected');
+      btn.addEventListener('click',()=>{
+        selectedDate = dt;
+        // YYYY-MM-DD for hidden input
+        const y = dt.getFullYear();
+        const mo = String(dt.getMonth()+1).padStart(2,'0');
+        const dd = String(dt.getDate()).padStart(2,'0');
+        hiddenInput.value = y+'-'+mo+'-'+dd;
+        // "19 April 2026" format for display
+        displaySpan.textContent = d+' '+MONTHS[viewMonth]+' '+y;
+        calTrigger.classList.add('has-value');
+        calTrigger.classList.remove('err');
+        document.getElementById('e-date').textContent = '';
+        closeCal();
+        renderCal(); // re-render to show selected highlight
+      });
+      daysGrid.appendChild(btn);
+    }
+  }
+
+  calTrigger.addEventListener('click', e=>{
+    e.stopPropagation();
+    if(popup.classList.contains('open')){ closeCal(); } else { openCal(); }
+  });
+  prevBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    viewMonth--; if(viewMonth<0){viewMonth=11; viewYear--;}
+    renderCal();
+  });
+  nextBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    viewMonth++; if(viewMonth>11){viewMonth=0; viewYear++;}
+    renderCal();
+  });
+  // Close when clicking outside the calendar wrapper div
+  document.addEventListener('click', e=>{
+    if(popup.classList.contains('open') && !calWrapper.contains(e.target)){
+      closeCal();
+    }
+  });
+  renderCal();
+})();
+
+/* ════════════════════════════════
+   FIX 11: CUSTOM CLOCK PICKER
+════════════════════════════════ */
+(function(){
+  const clockTrigger = document.getElementById('clockTrigger');
+  const popup = document.getElementById('clock-popup');
+  const clockWrapper = document.getElementById('time-group'); // wrapper for outside-click check
+  const hiddenInput = document.getElementById('f-time');
+  const displaySpan = document.getElementById('time-display');
+  const hoursGrid = document.getElementById('clock-hours');
+  const minsRow = document.getElementById('clock-mins');
+  const confirmBtn = document.getElementById('clock-confirm');
+  const amBtn = document.getElementById('btn-am');
+  const pmBtn = document.getElementById('btn-pm');
+
+  // FIX 11 point 3: state variables at correct scope
+  let clockPeriod = 'AM';
+  let clockHour = null;
+  let clockMinute = null;
+
+  function openClock(){
+    popup.classList.add('open');
+    clockTrigger.setAttribute('aria-expanded','true');
+    renderClockHours();
+  }
+  function closeClock(){
+    popup.classList.remove('open');
+    clockTrigger.setAttribute('aria-expanded','false');
+  }
+
+  // FIX 11 point 6: Sunday PM restriction — reads selected date from #f-date
+  function isSunday(){
+    const dateVal = document.getElementById('f-date').value;
+    if(!dateVal) return false;
+    const dt = new Date(dateVal + 'T00:00:00');
+    return dt.getDay() === 0; // 0 = Sunday
+  }
+
+  // Returns true if this hour button should be disabled
+  function isHourDisabled(h){
+    if(clockPeriod === 'AM'){
+      // Clinic opens 9AM; disable 1–8 AM and 12 AM
+      return (h < 9 || h === 12);
+    } else {
+      // Clinic closes 7PM; disable 8–12 PM always
+      // On Sunday, clinic closes at 2PM — disable PM hours > 2
+      if(isSunday()) return h > 2;
+      return h >= 8;
+    }
+  }
+
+  function renderClockHours(){
+    hoursGrid.innerHTML = '';
+    for(let h=1; h<=12; h++){
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'hour-btn'; btn.textContent = h;
+      btn.setAttribute('data-hour', h);
+      btn.setAttribute('aria-label', h+' '+clockPeriod);
+      if(isHourDisabled(h)){
+        btn.disabled = true;
+      } else {
+        btn.addEventListener('click', ()=>{
+          clockHour = h;
+          hoursGrid.querySelectorAll('.hour-btn').forEach(b=>b.classList.remove('selected'));
+          btn.classList.add('selected');
+          updateConfirm();
+        });
+        if(clockHour === h) btn.classList.add('selected');
+      }
+      hoursGrid.appendChild(btn);
+    }
+  }
+
+  function updateConfirm(){
+    // FIX 11 point 7: disabled and opacity 0.35 until both selected
+    const ready = clockHour !== null && clockMinute !== null;
+    confirmBtn.disabled = !ready;
+    confirmBtn.style.opacity = ready ? '1' : '0.35';
+  }
+
+  // Minute buttons
+  minsRow.querySelectorAll('.min-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      clockMinute = btn.dataset.min;
+      minsRow.querySelectorAll('.min-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateConfirm();
+    });
+  });
+
+  // AM/PM toggle
+  amBtn.addEventListener('click', ()=>{
+    clockPeriod = 'AM'; clockHour = null; clockMinute = null;
+    amBtn.classList.add('active'); pmBtn.classList.remove('active');
+    minsRow.querySelectorAll('.min-btn').forEach(b=>b.classList.remove('selected'));
+    renderClockHours(); updateConfirm();
+  });
+  pmBtn.addEventListener('click', ()=>{
+    clockPeriod = 'PM'; clockHour = null; clockMinute = null;
+    pmBtn.classList.add('active'); amBtn.classList.remove('active');
+    minsRow.querySelectorAll('.min-btn').forEach(b=>b.classList.remove('selected'));
+    renderClockHours(); updateConfirm();
+  });
+
+  // FIX 11 point 7: Confirm button
+  confirmBtn.addEventListener('click', ()=>{
+    if(clockHour === null || clockMinute === null) return;
+    const formatted = clockHour+':'+clockMinute+' '+clockPeriod;
+    hiddenInput.value = formatted;
+    displaySpan.textContent = formatted;
+    clockTrigger.classList.add('has-value');
+    clockTrigger.classList.remove('err');
+    document.getElementById('e-time').textContent = '';
+    closeClock();
+  });
+
+  // FIX 11 point 4: open/close toggle with aria-expanded
+  clockTrigger.addEventListener('click', e=>{
+    e.stopPropagation();
+    if(popup.classList.contains('open')){ closeClock(); } else { openClock(); }
+  });
+
+  // FIX 11 point 5: close when clicking outside clock wrapper
+  document.addEventListener('click', e=>{
+    if(popup.classList.contains('open') && !clockWrapper.contains(e.target)){
+      closeClock();
+    }
+  });
+
+  renderClockHours();
+  updateConfirm();
+})();
+
+/* ── Form validation + submit ── */
+// Map field IDs to their custom trigger IDs
+const pickerTriggers = { date: 'calTrigger', time: 'clockTrigger' };
+
+function showError(id, msg){
+  const el = document.getElementById('e-'+id);
+  const input = document.getElementById('f-'+id);
+  if(el) el.textContent = msg;
+  if(input){
+    if(input.type==='hidden'){
+      const triggerId = pickerTriggers[id];
+      const t = triggerId ? document.getElementById(triggerId) : null;
+      if(t) t.classList.add('err');
+    } else {
+      input.classList.add('err');
+    }
+  }
+}
+function clearError(id){
+  const el = document.getElementById('e-'+id);
+  const input = document.getElementById('f-'+id);
+  if(el) el.textContent = '';
+  if(input){
+    if(input.type==='hidden'){
+      const triggerId = pickerTriggers[id];
+      const t = triggerId ? document.getElementById(triggerId) : null;
+      if(t) t.classList.remove('err');
+    } else {
+      input.classList.remove('err');
+    }
+  }
+}
+['fname','lname','phone','email','svc'].forEach(id=>{
+  const inp = document.getElementById('f-'+id);
+  if(inp){ inp.addEventListener('input',()=>clearError(id)); inp.addEventListener('change',()=>clearError(id)); }
+});
+
+document.getElementById('apptForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  let valid = true;
+  const fname = document.getElementById('f-fname').value.trim();
+  const lname = document.getElementById('f-lname').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const svc = document.getElementById('f-svc').value;
+  const date = document.getElementById('f-date').value;
+  const time = document.getElementById('f-time').value;
+
+  if(!fname||fname.length<2){ showError('fname','Please enter your first name (min 2 characters)'); valid=false; } else clearError('fname');
+  if(!lname){ showError('lname','Please enter your last name'); valid=false; } else clearError('lname');
+  const phoneRx=/^[6-9]\d{9}$|^(\+91[\-\s]?)?[6-9]\d{9}$|^0\d{10}$/;
+  const cleanPhone=phone.replace(/[\s\-\(\)]/g,'');
+  if(!phone||!phoneRx.test(cleanPhone)){ showError('phone','Please enter a valid Indian mobile number'); valid=false; } else clearError('phone');
+  const emailRx=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!email||!emailRx.test(email)){ showError('email','Please enter a valid email address'); valid=false; } else clearError('email');
+  if(!svc){ showError('svc','Please select a treatment'); valid=false; } else clearError('svc');
+  if(!date){ showError('date','Please select your preferred date'); valid=false; }
+  else{
+    const sel=new Date(date); const now=new Date(); now.setHours(0,0,0,0);
+    if(sel<now){ showError('date','Please select a future date'); valid=false; } else clearError('date');
+  }
+  if(!time){ showError('time','Please select a preferred time'); valid=false; } else clearError('time');
+
+  if(!valid) return;
+
+  if(window.confetti){
+    confetti({particleCount:120,spread:80,origin:{y:.6},colors:['#1f6b5c','#c4975a','#ffffff']});
+    setTimeout(()=>confetti({particleCount:60,spread:60,origin:{y:.55},colors:['#1f6b5c','#c4975a']}),350);
+  }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),5000);
+  this.reset();
+  // reset custom pickers display
+  document.getElementById('date-display').textContent = 'Select Date';
+  document.getElementById('time-display').textContent = 'Select Time';
+  document.getElementById('calTrigger').classList.remove('has-value');
+  document.getElementById('clockTrigger').classList.remove('has-value');
+  if(window.lucide) lucide.createIcons();
+});
+
+})();
+</script>
+</body>
+</html>
